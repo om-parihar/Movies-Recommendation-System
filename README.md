@@ -2,6 +2,8 @@
 
 A deploy-ready content-based movie recommendation app inspired by the first project on the resume. It runs entirely in the browser, so it can be hosted on Vercel as a static project without API keys or a backend.
 
+Live Link- https://movies-recommendation-system-green.vercel.app/
+
 ## Features
 
 - TF-IDF vectorization over movie genres, keywords, overview, title, cast, and director
