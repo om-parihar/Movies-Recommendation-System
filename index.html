@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Content-based movie recommendation system using TF-IDF and cosine similarity."
+    />
+    <title>Movie Recommendation System</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">MR</div>
+          <div>
+            <h1>Movie Recommendation System</h1>
+            <p>Content-based ML recommender</p>
+          </div>
+        </div>
+        <div class="model-badges" aria-label="Model summary">
+          <span>TF-IDF</span>
+          <span>Cosine Similarity</span>
+          <span id="movieCountBadge">0 Movies</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar" aria-label="Controls">
+          <section class="panel controls-panel">
+            <div class="section-heading">
+              <span class="eyebrow">Seed</span>
+              <h2>Movie</h2>
+            </div>
+
+            <label class="field">
+              <span>Search catalog</span>
+              <input
+                id="searchInput"
+                type="search"
+                autocomplete="off"
+                placeholder="Search title, genre, keyword"
+              />
+            </label>
+
+            <label class="field">
+              <span>Selected movie</span>
+              <select id="movieSelect"></select>
+            </label>
+          </section>
+
+          <section class="panel controls-panel">
+            <div class="section-heading">
+              <span class="eyebrow">Filters</span>
+              <h2>Results</h2>
+            </div>
+
+            <div class="field">
+              <span>Genres</span>
+              <div id="genreChips" class="chip-grid" aria-label="Genre filters"></div>
+            </div>
+
+            <label class="field">
+              <span>Minimum year <strong id="yearValue">1970</strong></span>
+              <input id="yearRange" type="range" min="1970" max="2024" value="1970" />
+            </label>
+
+            <label class="field">
+              <span>Minimum rating <strong id="ratingValue">0.0</strong></span>
+              <input id="ratingRange" type="range" min="0" max="10" step="0.1" value="0" />
+            </label>
+
+            <label class="field">
+              <span>Recommendations</span>
+              <select id="topNSelect">
+                <option value="5">Top 5</option>
+                <option value="8" selected>Top 8</option>
+                <option value="10">Top 10</option>
+                <option value="12">Top 12</option>
+              </select>
+            </label>
+          </section>
+
+          <section class="panel controls-panel">
+            <div class="section-heading">
+              <span class="eyebrow">Weights</span>
+              <h2>Features</h2>
+            </div>
+
+            <label class="field weight-field">
+              <span>Genres <strong id="genreWeightValue">4</strong></span>
+              <input id="genreWeight" type="range" min="1" max="6" value="4" />
+            </label>
+
+            <label class="field weight-field">
+              <span>Keywords <strong id="keywordWeightValue">4</strong></span>
+              <input id="keywordWeight" type="range" min="1" max="6" value="4" />
+            </label>
+
+            <label class="field weight-field">
+              <span>Story <strong id="overviewWeightValue">3</strong></span>
+              <input id="overviewWeight" type="range" min="1" max="6" value="3" />
+            </label>
+
+            <label class="field weight-field">
+              <span>People <strong id="peopleWeightValue">2</strong></span>
+              <input id="peopleWeight" type="range" min="1" max="6" value="2" />
+            </label>
+
+            <button id="resetButton" class="ghost-button" type="button">Reset model</button>
+          </section>
+        </aside>
+
+        <section class="content-area">
+          <section class="selected-panel panel" aria-live="polite">
+            <div id="selectedPoster" class="poster poster-large" aria-hidden="true"></div>
+            <div class="selected-copy">
+              <span class="eyebrow">Selected</span>
+              <h2 id="selectedTitle">Movie</h2>
+              <p id="selectedOverview"></p>
+              <div id="selectedMeta" class="meta-row"></div>
+              <div id="selectedGenres" class="tag-row"></div>
+            </div>
+          </section>
+
+          <section class="metric-grid" aria-label="Live model metrics">
+            <article class="metric-card">
+              <span>Genre precision</span>
+              <strong id="precisionMetric">0%</strong>
+            </article>
+            <article class="metric-card">
+              <span>Average similarity</span>
+              <strong id="similarityMetric">0.00</strong>
+            </article>
+            <article class="metric-card">
+              <span>Vocabulary</span>
+              <strong id="vocabMetric">0</strong>
+            </article>
+          </section>
+
+          <section class="results-section">
+            <div class="section-heading inline-heading">
+              <span class="eyebrow">Ranked</span>
+              <h2>Recommendations</h2>
+            </div>
+            <div id="recommendationList" class="recommendation-list"></div>
+          </section>
+
+          <section class="library-section">
+            <div class="section-heading inline-heading">
+              <span class="eyebrow">Catalog</span>
+              <h2>Movies</h2>
+            </div>
+            <div id="movieGrid" class="movie-grid"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
